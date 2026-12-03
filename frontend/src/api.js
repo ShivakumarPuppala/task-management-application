@@ -1,4 +1,6 @@
-const GRAPHQL_URL = import.meta.env.VITE_GRAPHQL_URL || "http://localhost:5000/graphql";
+const GRAPHQL_URL =
+  import.meta.env.VITE_GRAPHQL_URL ||
+  (import.meta.env.PROD ? "/graphql" : "http://localhost:5000/graphql");
 
 export async function graphqlRequest(query, variables = {}, token) {
   const response = await fetch(GRAPHQL_URL, {
